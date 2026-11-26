@@ -1,0 +1,23 @@
+info:
+  name: Actualizar_Tercero
+  type: http
+
+http:
+  method: PUT
+  url: http://localhost:5001/api/terceros/1
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Distribuidora Tech SAS (Proveedor Matriz)",
+        "correo": "contacto@distritech.com",
+        "contacto": "3101234567",
+        "estado": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

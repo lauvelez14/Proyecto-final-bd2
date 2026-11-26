@@ -1,0 +1,14 @@
+info:
+  name: Inventario_Critico
+  type: http
+
+http:
+  method: GET
+  url: http://localhost:5001/api/reportes/inventario-critico
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

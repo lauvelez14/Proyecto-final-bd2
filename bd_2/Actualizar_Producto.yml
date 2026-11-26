@@ -1,0 +1,24 @@
+info:
+  name: Actualizar_Producto
+  type: http
+
+http:
+  method: PUT
+  url: http://localhost:5001/api/productos/1
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Laptop HP ProBook 450 G9",
+        "nivel_minimo": 5,
+        "precioVenta": 2950000,
+        "tarifa_iva": 0.19,
+        "estado": 1
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

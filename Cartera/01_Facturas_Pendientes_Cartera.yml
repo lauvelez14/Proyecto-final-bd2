@@ -1,0 +1,14 @@
+info:
+  name: 01_Facturas_Pendientes_Cartera
+  type: http
+
+http:
+  method: GET
+  url: http://localhost:5001/api/cartera/pendientes
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

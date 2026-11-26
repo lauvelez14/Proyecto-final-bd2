@@ -1,0 +1,20 @@
+meta {
+  name: 03_Bloqueo_Abono_Exceso_Trigger
+  type: http
+  seq: 3
+}
+
+post {
+  url: http://localhost:5001/api/cartera/abonos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id_venta": 10,
+    "monto_abono": 500000,
+    "metodo_pago": "Efectivo",
+    "observaciones": "Intento de abono que supera el saldo"
+  }
+}

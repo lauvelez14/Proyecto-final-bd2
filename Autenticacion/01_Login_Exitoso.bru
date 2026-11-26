@@ -1,0 +1,18 @@
+meta {
+  name: 01_Login_Exitoso
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:5001/api/auth/login
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "correo": "admin@erp.com",
+    "password": "admin123"
+  }
+}

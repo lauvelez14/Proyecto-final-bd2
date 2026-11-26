@@ -1,0 +1,23 @@
+info:
+  name: 03_Bloqueo_Abono_Exceso_Trigger
+  type: http
+
+http:
+  method: POST
+  url: http://localhost:5001/api/cartera/abonos
+  body:
+    type: json
+    data: |-
+      {
+        "id_venta": 10,
+        "monto_abono": 500000,
+        "metodo_pago": "Efectivo",
+        "observaciones": "Intento de abono que supera el saldo"
+      }
+  auth: none
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

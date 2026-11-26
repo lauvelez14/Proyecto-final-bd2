@@ -1,0 +1,22 @@
+info:
+  name: Crear_Tercero
+  type: http
+
+http:
+  method: POST
+  url: http://localhost:5001/api/terceros
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Soluciones Tecnologicas del Eje SAS",
+        "correo": "contacto@solucionestecheje.com",
+        "contacto": "3159988776"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

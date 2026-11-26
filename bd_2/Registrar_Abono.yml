@@ -1,0 +1,23 @@
+info:
+  name: Registrar_Abono
+  type: http
+
+http:
+  method: POST
+  url: http://localhost:5001/api/cartera/abonos
+  body:
+    type: json
+    data: |-
+      {
+        "id_venta": 5,
+        "monto_abono": 50000,
+        "metodo_pago": "Transferencia",
+        "observaciones": "Abono inicial de cliente"
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,25 @@
+info:
+  name: Crear_Producto
+  type: http
+
+http:
+  method: POST
+  url: http://localhost:5001/api/productos
+  body:
+    type: json
+    data: |-
+      {
+        "nombre": "Tablet Grafica Wacom One",
+        "cantidad_stock": 10,
+        "nivel_minimo": 3,
+        "precioCompra": 280000,
+        "precioVenta": 420000,
+        "tarifa_iva": 0.19
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

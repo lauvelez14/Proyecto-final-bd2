@@ -1,0 +1,9 @@
+{
+  "version": "1",
+  "name": "bd_2",
+  "type": "collection",
+  "ignore": [
+    "node_modules",
+    ".git"
+  ]
+}

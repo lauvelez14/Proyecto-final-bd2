@@ -1,0 +1,14 @@
+info:
+  name: Ventas_Mensuales
+  type: http
+
+http:
+  method: GET
+  url: http://localhost:5001/api/reportes/ventas-mensuales
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

@@ -1,0 +1,18 @@
+info:
+  name: Anular_Venta
+  type: http
+
+http:
+  method: PUT
+  url: http://localhost:5001/api/ventas/1/anular
+  body:
+    type: json
+    data: |-
+      {}
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

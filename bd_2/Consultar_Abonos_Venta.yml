@@ -1,0 +1,14 @@
+info:
+  name: Consultar_Abonos_Venta
+  type: http
+
+http:
+  method: GET
+  url: http://localhost:5001/api/cartera/ventas/5/abonos
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

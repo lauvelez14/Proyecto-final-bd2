@@ -1,0 +1,20 @@
+info:
+  name: Ajustar_Stock
+  type: http
+
+http:
+  method: PATCH
+  url: http://localhost:5001/api/productos/4/stock
+  body:
+    type: json
+    data: |-
+      {
+        "ajuste": 5
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

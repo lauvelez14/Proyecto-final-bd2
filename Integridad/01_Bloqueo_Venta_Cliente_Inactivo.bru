@@ -1,0 +1,26 @@
+meta {
+  name: 01_Bloqueo_Venta_Cliente_Inactivo
+  type: http
+  seq: 1
+}
+
+post {
+  url: http://localhost:5001/api/ventas/
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "tercero_id_tercero": 100,
+    "usuarios_id_usuario": 1,
+    "estado_venta": "Pendiente",
+    "detalles": [
+      {
+        "id_producto": 1,
+        "cantidad": 1,
+        "precio_unitario": 3200000
+      }
+    ]
+  }
+}

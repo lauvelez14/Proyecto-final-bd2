@@ -1,0 +1,30 @@
+info:
+  name: Crear_Pedido
+  type: http
+
+http:
+  method: POST
+  url: http://localhost:5001/api/pedidos
+  body:
+    type: json
+    data: |-
+      {
+        "id_tercero": 1,
+        "id_usuario": 1,
+        "estado_pedido": "Pendiente",
+        "detalles": [
+          {
+            "id_producto": 2,
+            "cantidad": 5,
+            "precioUnitario": 480000,
+            "porcentaje_iva": 0.19
+          }
+        ]
+      }
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5

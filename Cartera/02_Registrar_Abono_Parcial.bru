@@ -1,0 +1,20 @@
+meta {
+  name: 02_Registrar_Abono_Parcial
+  type: http
+  seq: 2
+}
+
+post {
+  url: http://localhost:5001/api/cartera/abonos
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "id_venta": 10,
+    "monto_abono": 100000,
+    "metodo_pago": "Transferencia",
+    "observaciones": "Primer abono parcial del cliente"
+  }
+}

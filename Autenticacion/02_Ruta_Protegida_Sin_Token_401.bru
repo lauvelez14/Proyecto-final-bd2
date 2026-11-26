@@ -1,0 +1,11 @@
+meta {
+  name: 02_Ruta_Protegida_Sin_Token_401
+  type: http
+  seq: 2
+}
+
+get {
+  url: http://localhost:5001/api/auth/perfil
+  body: none
+  auth: none
+}

@@ -1,0 +1,1832 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TechNova ERP - Sistema Comercial & Auditoría BD2 (Laura)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Google Fonts: Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              200: '#c7d2fe',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              800: '#3730a3',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    .custom-scrollbar::-webkit-scrollbar { width: 6px; height: 6px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- ================= TOP HEADER ================= -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Logo y Título -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-brand-600 to-indigo-500 flex items-center justify-center text-white shadow-md shadow-brand-500/20">
+            <i class="fa-solid fa-layer-group text-lg"></i>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-slate-900 tracking-tight text-lg">TechNova <span class="text-brand-600">ERP</span></span>
+              <span class="px-2 py-0.5 text-[10px] font-bold bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full">Punto 1: Reversión de Ventas</span>
+            </div>
+            <p class="text-[11px] text-slate-400 font-medium">COTECNOVA Cartago • Autor: Laura</p>
+          </div>
+        </div>
+
+        <!-- Badges y Login -->
+        <div class="flex items-center gap-3">
+          <!-- Status Docker -->
+          <div class="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Docker: 3307 & 3000</span>
+          </div>
+
+          <!-- Auth Status -->
+          <div id="auth-box" class="flex items-center gap-2">
+            <button onclick="abrirModal('modal-login')" id="btn-login" class="px-3 py-1.5 text-xs font-semibold text-slate-700 hover:text-brand-600 bg-slate-100 hover:bg-slate-200 rounded-lg transition-colors flex items-center gap-1.5">
+              <i class="fa-solid fa-arrow-right-to-bracket text-brand-600"></i>
+              <span id="user-display">Iniciar Sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Tabs -->
+      <nav class="flex space-x-1 sm:space-x-4 border-t border-slate-100 py-2 overflow-x-auto custom-scrollbar">
+        <button onclick="cambiarSeccion('dashboard')" id="tab-dashboard" class="tab-btn px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-brand-700 bg-brand-50 border border-brand-200 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-chart-pie"></i> Dashboard
+        </button>
+        <button onclick="cambiarSeccion('productos')" id="tab-productos" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-box"></i> Productos
+        </button>
+        <button onclick="cambiarSeccion('terceros')" id="tab-terceros" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-users"></i> Terceros
+        </button>
+        <button onclick="cambiarSeccion('pedidos')" id="tab-pedidos" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-cart-shopping"></i> Pedidos (Compras)
+        </button>
+        <button onclick="cambiarSeccion('ventas')" id="tab-ventas" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-receipt"></i> Ventas
+        </button>
+        <button onclick="cambiarSeccion('reportes')" id="tab-reportes" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-chart-line text-indigo-600"></i> Analítica & Reportes (Punto 2)
+        </button>
+        <!-- Fases siguientes (habilitar en Puntos 3 y 4):
+        <button onclick="cambiarSeccion('cartera')" id="tab-cartera" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-wallet text-emerald-600"></i> Cartera & Abonos
+        </button>
+        -->
+        <button onclick="cambiarSeccion('workbench')" id="tab-workbench" class="tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap">
+          <i class="fa-solid fa-database text-blue-600"></i> Workbench & Triggers
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ================= MAIN CONTENT CONTAINER ================= -->
+  <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8 space-y-6">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed bottom-5 right-5 z-50 max-w-md p-4 rounded-xl shadow-xl text-xs font-semibold transition-all transform duration-300 flex items-start gap-3 border">
+      <i id="toast-icon" class="text-base mt-0.5"></i>
+      <div id="toast-msg" class="flex-1"></div>
+      <button onclick="cerrarToast()" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+
+    <!-- ================= 1. DASHBOARD ================= -->
+    <section id="sec-dashboard" class="seccion-bloque space-y-6">
+      <!-- KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Facturado</p>
+            <h3 id="kpi-ventas-total" class="text-2xl font-extrabold text-slate-900 mt-1">$0</h3>
+            <span class="text-[11px] text-emerald-600 font-semibold flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-arrow-up"></i> Ventas activas
+            </span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-cash-register"></i>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Total Pedidos</p>
+            <h3 id="kpi-pedidos-total" class="text-2xl font-extrabold text-slate-900 mt-1">$0</h3>
+            <span class="text-[11px] text-indigo-600 font-semibold flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-truck-ramp-box"></i> Compras inventario
+            </span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-cart-flatbed"></i>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Unidades en Bodega</p>
+            <h3 id="kpi-stock-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
+            <span class="text-[11px] text-brand-600 font-semibold flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-cubes"></i> Existencias físicas
+            </span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-warehouse"></i>
+          </div>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-xs flex items-center justify-between">
+          <div>
+            <p class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Terceros Activos</p>
+            <h3 id="kpi-terceros-total" class="text-2xl font-extrabold text-slate-900 mt-1">0</h3>
+            <span class="text-[11px] text-purple-600 font-semibold flex items-center gap-1 mt-1">
+              <i class="fa-solid fa-address-book"></i> Clientes y Proveedores
+            </span>
+          </div>
+          <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center text-xl">
+            <i class="fa-solid fa-handshake"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick Actions & Summary -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+              <i class="fa-solid fa-bolt text-amber-500"></i> Acciones Rápidas del Sistema
+            </h4>
+            <span class="text-xs text-slate-400">Triggers validados automáticamente</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <button onclick="abrirModalNuevaVenta()" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition-all text-left group">
+              <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-cart-plus"></i>
+              </div>
+              <p class="font-bold text-xs text-slate-900">Nueva Venta</p>
+              <p class="text-[10px] text-slate-400">Descuenta stock</p>
+            </button>
+            <button onclick="abrirModalNuevoPedido()" class="p-3.5 rounded-xl border border-slate-200 hover:border-brand-500 hover:bg-brand-50/50 transition-all text-left group">
+              <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-700 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-dolly"></i>
+              </div>
+              <p class="font-bold text-xs text-slate-900">Nuevo Pedido</p>
+              <p class="text-[10px] text-slate-400">Aumenta stock</p>
+            </button>
+            <button onclick="cambiarSeccion('cartera')" class="p-3.5 rounded-xl border border-slate-200 hover:border-emerald-500 hover:bg-emerald-50/50 transition-all text-left group">
+              <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-hand-holding-dollar"></i>
+              </div>
+              <p class="font-bold text-xs text-slate-900">Abonar Cartera</p>
+              <p class="text-[10px] text-slate-400">Trigger a Pagado</p>
+            </button>
+            <button onclick="cambiarSeccion('reportes')" class="p-3.5 rounded-xl border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/50 transition-all text-left group">
+              <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center mb-2 group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-chart-pie"></i>
+              </div>
+              <p class="font-bold text-xs text-slate-900">Ver Analítica</p>
+              <p class="text-[10px] text-slate-400">Top 5 & Mensual</p>
+            </button>
+          </div>
+        </div>
+
+        <!-- Alerta de Inventario Crítico -->
+        <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                <i class="fa-solid fa-triangle-exclamation text-rose-500"></i> Inventario Crítico
+              </h4>
+              <span id="badge-criticos-count" class="px-2 py-0.5 text-[10px] font-extrabold bg-rose-100 text-rose-700 rounded-full">0 ítems</span>
+            </div>
+            <p class="text-xs text-slate-500 mb-3">Productos con existencias inferiores o iguales a su nivel mínimo de seguridad.</p>
+            <div id="lista-alertas-criticas" class="space-y-2 max-h-48 overflow-y-auto custom-scrollbar text-xs">
+              <p class="text-slate-400 italic">Cargando análisis de inventario...</p>
+            </div>
+          </div>
+          <button onclick="cambiarSeccion('reportes')" class="mt-4 w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs rounded-xl transition-colors">
+            Ver Reporte Completo
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 2. PRODUCTOS ================= -->
+    <section id="sec-productos" class="seccion-bloque hidden space-y-4">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+        <!-- Barra de filtros dinámicos (PUNTO 3) -->
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-boxes-stacked text-brand-600"></i> Catálogo General de Productos
+            </h3>
+            <p class="text-xs text-slate-500">Búsqueda dinámica con LIKE %s, control de existencias en tiempo real y subida de fotografías.</p>
+          </div>
+          <div class="flex items-center gap-2 flex-wrap">
+            <button onclick="abrirModalNuevoProducto()" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i> Nuevo Producto
+            </button>
+          </div>
+        </div>
+
+        <!-- Input Filtro Dinámico -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 border-t border-slate-100">
+          <div class="relative sm:col-span-2">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            <input type="text" id="filtro-nombre-prod" oninput="debounceBuscarProductos()" placeholder="Buscar producto por nombre (filtro SQL LIKE %s)..." class="w-full pl-9 pr-3 py-2 text-xs rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500 bg-slate-50 focus:bg-white transition-all">
+          </div>
+          <div class="flex items-center gap-4 text-xs font-semibold text-slate-600">
+            <label class="flex items-center gap-1.5 cursor-pointer">
+              <input type="checkbox" id="chk-todos-prods" onchange="cargarProductos()" class="rounded text-brand-600 focus:ring-brand-500">
+              <span>Incluir inactivos</span>
+            </label>
+            <label class="flex items-center gap-1.5 cursor-pointer text-rose-600">
+              <input type="checkbox" id="chk-critico-prods" onchange="cargarProductos()" class="rounded text-rose-600 focus:ring-rose-500">
+              <span>Solo críticos</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Tabla de Productos -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-y border-slate-100">
+              <tr>
+                <th class="p-3">Foto</th>
+                <th class="p-3">ID</th>
+                <th class="p-3">Producto</th>
+                <th class="p-3 text-center">Stock Actual (Subir/Bajar)</th>
+                <th class="p-3">Mínimo</th>
+                <th class="p-3">Precio Compra</th>
+                <th class="p-3">Precio Venta</th>
+                <th class="p-3">IVA</th>
+                <th class="p-3">Estado</th>
+                <th class="p-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-productos-body" class="divide-y divide-slate-100 font-medium">
+              <tr><td colspan="10" class="p-6 text-center text-slate-400">Cargando inventario...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. TERCEROS ================= -->
+    <section id="sec-terceros" class="seccion-bloque hidden space-y-4">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-address-book text-brand-600"></i> Directorio de Terceros
+            </h3>
+            <p class="text-xs text-slate-500">Gestión de Clientes y Proveedores. Trigger impide inactivación si tiene ventas asociadas.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <label class="text-xs font-semibold text-slate-600 flex items-center gap-1.5 mr-2">
+              <input type="checkbox" id="chk-todos-terceros" onchange="cargarTerceros()" class="rounded text-brand-600">
+              <span>Ver inactivos</span>
+            </label>
+            <button onclick="abrirModalNuevoTercero()" class="px-3.5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
+              <i class="fa-solid fa-user-plus"></i> Nuevo Tercero
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-y border-slate-100">
+              <tr>
+                <th class="p-3">ID</th>
+                <th class="p-3">Nombre Comercial</th>
+                <th class="p-3">Correo Electrónico</th>
+                <th class="p-3">Teléfono / Contacto</th>
+                <th class="p-3">Estado</th>
+                <th class="p-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-terceros-body" class="divide-y divide-slate-100 font-medium">
+              <tr><td colspan="6" class="p-6 text-center text-slate-400">Cargando terceros...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. PEDIDOS ================= -->
+    <section id="sec-pedidos" class="seccion-bloque hidden space-y-4">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-cart-flatbed text-indigo-600"></i> Pedidos de Reabastecimiento (Compras)
+            </h3>
+            <p class="text-xs text-slate-500">Al registrar un pedido, el trigger sube el stock. Al anular, el trigger descuenta la mercancía ingresada.</p>
+          </div>
+          <button onclick="abrirModalNuevoPedido()" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-cart-plus"></i> Crear Pedido Maestro-Detalle
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-y border-slate-100">
+              <tr>
+                <th class="p-3"># Pedido</th>
+                <th class="p-3">Fecha</th>
+                <th class="p-3">Proveedor</th>
+                <th class="p-3">Usuario</th>
+                <th class="p-3">Total con IVA</th>
+                <th class="p-3">Cambiar Estado (Trigger)</th>
+                <th class="p-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-pedidos-body" class="divide-y divide-slate-100 font-medium">
+              <tr><td colspan="7" class="p-6 text-center text-slate-400">Cargando pedidos...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. VENTAS (PUNTO 1: ANULACION SEGURA) ================= -->
+    <section id="sec-ventas" class="seccion-bloque hidden space-y-4">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-file-invoice-dollar text-emerald-600"></i> Facturación de Ventas
+            </h3>
+            <p class="text-xs text-slate-500">Ventas con descuento automático de existencias por trigger. Anulación segura con reversión de inventario (Punto 1).</p>
+          </div>
+          <button onclick="abrirModalNuevaVenta()" class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5">
+            <i class="fa-solid fa-receipt"></i> Nueva Venta Maestro-Detalle
+          </button>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-y border-slate-100">
+              <tr>
+                <th class="p-3"># Venta</th>
+                <th class="p-3">Fecha</th>
+                <th class="p-3">Cliente</th>
+                <th class="p-3">Vendedor</th>
+                <th class="p-3">Total Facturado</th>
+                <th class="p-3">Estado</th>
+                <th class="p-3 text-right">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-ventas-body" class="divide-y divide-slate-100 font-medium">
+              <tr><td colspan="7" class="p-6 text-center text-slate-400">Cargando ventas...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. CARTERA & ABONOS (PUNTO 4) ================= -->
+    <section id="sec-cartera" class="seccion-bloque hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-3">
+          <div>
+            <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-wallet text-emerald-600"></i> Gestión de Cartera y Recibos de Caja
+            </h3>
+            <p class="text-xs text-slate-500">Control de ventas a crédito en estado 'Por Pagar'. Trigger de MySQL cambia automáticamente a 'Pagado' al cubrir la totalidad.</p>
+          </div>
+          <button onclick="cargarCartera()" class="px-3.5 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-xl text-xs font-bold transition-colors">
+            <i class="fa-solid fa-rotate mr-1"></i> Refrescar Cartera
+          </button>
+        </div>
+
+        <!-- Tabla Cartera Pendientes -->
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-400 font-semibold uppercase text-[10px] tracking-wider border-y border-slate-100">
+              <tr>
+                <th class="p-3"># Venta</th>
+                <th class="p-3">Fecha Venta</th>
+                <th class="p-3">Cliente</th>
+                <th class="p-3">Teléfono</th>
+                <th class="p-3">Total Factura</th>
+                <th class="p-3 text-emerald-600">Total Abonado</th>
+                <th class="p-3 text-rose-600">Saldo Pendiente</th>
+                <th class="p-3">Estado Actual</th>
+                <th class="p-3 text-right">Registrar Pago</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-cartera-body" class="divide-y divide-slate-100 font-medium">
+              <tr><td colspan="9" class="p-6 text-center text-slate-400">Consultando cartera pendiente...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. ANALÍTICA & REPORTES (PUNTO 2) ================= -->
+    <section id="sec-reportes" class="seccion-bloque hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-chart-line text-indigo-600"></i> Analítica y Reportes de Negocio (SQL Avanzado)
+          </h3>
+          <p class="text-xs text-slate-500">Consultas con agrupaciones (GROUP BY), sumatorias (SUM) y uniones (INNER JOIN) directamente en MySQL.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- TOP 5 PRODUCTOS -->
+          <div class="p-5 rounded-xl border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-xs uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-trophy text-amber-500"></i> Top 5 Productos Más Vendidos
+              </h4>
+              <span class="text-[10px] text-slate-400">Histórico no anulado</span>
+            </div>
+            <div id="contenedor-top-productos" class="space-y-2">
+              <p class="text-xs text-slate-400">Cargando métricas...</p>
+            </div>
+          </div>
+
+          <!-- VENTAS MENSUALES DEL AÑO -->
+          <div class="p-5 rounded-xl border border-slate-200 space-y-3">
+            <div class="flex items-center justify-between">
+              <h4 class="font-bold text-xs uppercase tracking-wider text-slate-900 flex items-center gap-1.5">
+                <i class="fa-solid fa-calendar-check text-brand-600"></i> Ingresos Mensuales del Año
+              </h4>
+              <span class="text-[10px] text-slate-400">Año en curso</span>
+            </div>
+            <div id="contenedor-ventas-mensuales" class="space-y-2">
+              <p class="text-xs text-slate-400">Cargando ingresos mensuales...</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- INVENTARIO CRÍTICO DETALLADO -->
+        <div class="p-5 rounded-xl border border-rose-200 bg-rose-50/20 space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="font-bold text-xs uppercase tracking-wider text-rose-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-triangle-exclamation text-rose-600"></i> Auditoría de Inventario Crítico
+            </h4>
+            <span class="text-[10px] text-rose-600 font-semibold">Stock <= Nivel Mínimo</span>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+              <thead class="text-slate-400 font-semibold uppercase text-[10px] border-b border-rose-100">
+                <tr>
+                  <th class="p-2">ID</th>
+                  <th class="p-2">Producto</th>
+                  <th class="p-2">Stock Actual</th>
+                  <th class="p-2">Nivel Mínimo</th>
+                  <th class="p-2 text-rose-600">Déficit a Reponer</th>
+                  <th class="p-2">Precio Compra</th>
+                  <th class="p-2">Precio Venta</th>
+                </tr>
+              </thead>
+              <tbody id="tabla-reporte-critico-body" class="divide-y divide-rose-100 font-medium">
+                <tr><td colspan="7" class="p-4 text-center text-slate-400">Analizando bodega...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. WORKBENCH & TRIGGERS ================= -->
+    <section id="sec-workbench" class="seccion-bloque hidden space-y-6">
+      <div class="bg-white p-6 rounded-2xl border border-slate-200/80 shadow-xs space-y-6">
+        <div>
+          <h3 class="text-base font-extrabold text-slate-900 flex items-center gap-2">
+            <i class="fa-solid fa-database text-blue-600"></i> Conexión con MySQL Workbench & 20 Triggers Activos
+          </h3>
+          <p class="text-xs text-slate-500">Credenciales del contenedor Docker y catálogo completo de disparadores de integridad contable.</p>
+        </div>
+
+        <!-- Connection Badge Card -->
+        <div class="p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-indigo-950 text-white shadow-md flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-500 text-white">Docker 3307</span>
+              <p class="font-extrabold text-sm text-white">Tarjeta en MySQL Workbench: Proyecto ERP (BD2 - Docker)</p>
+            </div>
+            <p class="text-xs text-slate-300">Host: <code class="bg-white/10 px-1 rounded">127.0.0.1</code> | Puerto: <code class="bg-white/10 px-1 rounded font-bold text-emerald-400">3307</code> | Base de Datos: <code class="bg-white/10 px-1 rounded">erp</code></p>
+            <p class="text-xs text-slate-300">Usuario: <code class="bg-white/10 px-1 rounded">root</code> | Clave: <code class="bg-white/10 px-1 rounded font-bold text-amber-300">super_root</code></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span class="px-3 py-2 bg-white/10 rounded-xl text-xs font-bold text-emerald-400 border border-emerald-400/30 flex items-center gap-1.5">
+              <i class="fa-solid fa-circle-check"></i> Credenciales Guardadas
+            </span>
+          </div>
+        </div>
+
+        <!-- Listado de los 20 Triggers -->
+        <div class="space-y-3">
+          <h4 class="font-bold text-xs uppercase tracking-wider text-slate-900">Listado de los 20 Disparadores de Reglas de Negocio en MySQL</h4>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-1 bg-slate-50/50">
+              <span class="font-bold text-slate-900">1. detalle_pedido_BEFORE_INSERT</span>
+              <p class="text-slate-500 text-[11px]">Valida que el producto esté activo y cantidad > 0.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-1 bg-slate-50/50">
+              <span class="font-bold text-slate-900">2. detalle_pedido_AFTER_INSERT</span>
+              <p class="text-slate-500 text-[11px]">Suma stock en productos, actualiza costo y suma total pedido con IVA.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-1 bg-slate-50/50">
+              <span class="font-bold text-slate-900">3. detalleventa_BEFORE_INSERT</span>
+              <p class="text-slate-500 text-[11px]">Valida existencias en tiempo real y que precio >= costo.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-1 bg-slate-50/50">
+              <span class="font-bold text-slate-900">4. detalleventa_AFTER_INSERT</span>
+              <p class="text-slate-500 text-[11px]">Descuenta stock automáticamente y suma total con IVA en ventas.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-1 bg-slate-50/50">
+              <span class="font-bold text-slate-900">5. ventas_BEFORE_UPDATE</span>
+              <p class="text-slate-500 text-[11px]">Bloquea alterar ventas anuladas (SQLSTATE 45000 por seguridad contable).</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-1 bg-slate-50/50">
+              <span class="font-bold text-slate-900">6. ventas_AFTER_UPDATE</span>
+              <p class="text-slate-500 text-[11px]">Al pasar a 'Anulado', retorna productos al inventario automáticamente.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-1 bg-slate-50/50">
+              <span class="font-bold text-slate-900">7. recibos_caja_AFTER_INSERT</span>
+              <p class="text-slate-500 text-[11px]">Evalúa si los abonos cubren la factura y cambia el estado a 'Pagado'.</p>
+            </div>
+            <div class="p-3.5 rounded-xl border border-slate-200 space-y-1 bg-slate-50/50">
+              <span class="font-bold text-slate-900">8. ventas_BEFORE_INSERT</span>
+              <p class="text-slate-500 text-[11px]">Bloquea registrar ventas si el cliente está inactivo (Soft Delete en cascada).</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ================= MODALES ================= -->
+
+  <!-- Modal Login -->
+  <div id="modal-login" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white max-w-sm w-full rounded-2xl p-6 shadow-xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-lock text-brand-600"></i> Autenticación de Usuario
+        </h4>
+        <button onclick="cerrarModal('modal-login')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-login" onsubmit="ejecutarLogin(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Correo Electrónico</label>
+          <input type="email" id="login-correo" value="admin@erp.com" required class="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Contraseña</label>
+          <input type="password" id="login-pass" value="admin123" required class="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-brand-500">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-sm transition-all">
+          Ingresar al Sistema
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Registrar Abono de Cartera -->
+  <div id="modal-abono" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-2xl p-6 shadow-xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-hand-holding-dollar text-emerald-600"></i> Registrar Abono a Factura
+        </h4>
+        <button onclick="cerrarModal('modal-abono')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-abono" onsubmit="ejecutarAbono(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="abono-id-venta">
+        <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-1">
+          <p class="text-slate-500">Factura de Venta: <strong id="abono-txt-venta" class="text-slate-900">#0</strong></p>
+          <p class="text-slate-500">Cliente: <strong id="abono-txt-cliente" class="text-slate-900">-</strong></p>
+          <p class="text-slate-500">Saldo Pendiente: <strong id="abono-txt-saldo" class="text-rose-600 text-sm font-extrabold">$0</strong></p>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Monto del Abono ($)</label>
+          <input type="number" id="abono-monto" min="1" step="0.01" required class="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 text-sm font-bold text-slate-900">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Método de Pago</label>
+          <select id="abono-metodo" class="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500 font-semibold">
+            <option value="Efectivo">Efectivo</option>
+            <option value="Transferencia">Transferencia Bancaria</option>
+            <option value="Tarjeta">Tarjeta Débito/Crédito</option>
+            <option value="Cheque">Cheque</option>
+          </select>
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Observaciones</label>
+          <input type="text" id="abono-obs" value="Abono a factura de crédito" class="w-full p-2.5 rounded-xl border border-slate-200 focus:outline-none focus:border-emerald-500">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all">
+          Confirmar Abono (Disparar Trigger)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Subir Foto Producto -->
+  <div id="modal-foto" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white max-w-sm w-full rounded-2xl p-6 shadow-xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="font-extrabold text-sm text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-camera text-brand-600"></i> Subir Fotografía
+        </h4>
+        <button onclick="cerrarModal('modal-foto')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-foto" onsubmit="ejecutarSubidaFoto(event)" class="space-y-3 text-xs">
+        <input type="hidden" id="foto-id-prod">
+        <p class="text-slate-600">Selecciona la imagen para <strong id="foto-nombre-prod" class="text-slate-900"></strong>:</p>
+        <input type="file" id="foto-archivo" accept="image/*" required class="w-full p-2 border border-slate-200 rounded-xl text-xs">
+        <p class="text-[11px] text-slate-400">Formatos permitidos: PNG, JPG, JPEG, WEBP. Se almacena físicamente en el servidor.</p>
+        <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-sm transition-all">
+          Subir Fotografía
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Detalle Venta / Factura -->
+  <div id="modal-detalle-venta" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white max-w-2xl w-full rounded-2xl p-6 shadow-xl border border-slate-100 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b pb-3 border-slate-100">
+        <div>
+          <h4 id="factura-titulo" class="font-extrabold text-base text-slate-900">Factura de Venta #0</h4>
+          <p id="factura-fecha" class="text-xs text-slate-400">Fecha</p>
+        </div>
+        <button onclick="cerrarModal('modal-detalle-venta')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="factura-info-cabecera" class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs bg-slate-50 p-3 rounded-xl"></div>
+      <div>
+        <h5 class="font-bold text-xs text-slate-700 mb-2">Líneas de la Factura:</h5>
+        <table class="w-full text-left text-xs border border-slate-100 rounded-xl overflow-hidden">
+          <thead class="bg-slate-100 text-slate-600 font-bold">
+            <tr>
+              <th class="p-2.5">Producto</th>
+              <th class="p-2.5 text-center">Cant.</th>
+              <th class="p-2.5 text-right">Precio Unit.</th>
+              <th class="p-2.5 text-right">Subtotal</th>
+              <th class="p-2.5 text-right">IVA</th>
+              <th class="p-2.5 text-right">Total</th>
+            </tr>
+          </thead>
+          <tbody id="factura-items-body" class="divide-y divide-slate-100 font-medium"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Nueva Venta Maestro-Detalle -->
+  <div id="modal-nueva-venta" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white max-w-2xl w-full rounded-2xl p-6 shadow-xl border border-slate-100 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b pb-3 border-slate-100">
+        <h4 class="font-extrabold text-base text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-receipt text-emerald-600"></i> Registrar Venta Maestro-Detalle
+        </h4>
+        <button onclick="cerrarModal('modal-nueva-venta')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-venta" onsubmit="guardarVentaMaestro(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Cliente (Tercero)</label>
+            <select id="venta-tercero" required class="w-full p-2 rounded-xl border border-slate-200"></select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Vendedor</label>
+            <select id="venta-usuario" required class="w-full p-2 rounded-xl border border-slate-200"></select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Condición de Pago</label>
+            <select id="venta-estado" class="w-full p-2 rounded-xl border border-slate-200 font-semibold">
+              <option value="Pagado">Contado (Pagado)</option>
+              <option value="Por Pagar">Crédito (Por Pagar)</option>
+              <option value="Pendiente">Pendiente</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h5 class="font-bold text-xs text-slate-700">Ítems a Vender:</h5>
+            <button type="button" onclick="agregarFilaVenta()" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg">
+              <i class="fa-solid fa-plus mr-1"></i> Agregar Ítem
+            </button>
+          </div>
+          <div id="venta-filas-contenedor" class="space-y-2"></div>
+        </div>
+
+        <div class="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
+          <span class="font-bold text-slate-700">Total Venta con IVA (19%):</span>
+          <span id="venta-total-calc" class="text-base font-extrabold text-emerald-700">$0</span>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-sm transition-all">
+          Confirmar Venta (Trigger descuenta inventario)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Nuevo Pedido Maestro-Detalle -->
+  <div id="modal-nuevo-pedido" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white max-w-2xl w-full rounded-2xl p-6 shadow-xl border border-slate-100 space-y-4 max-h-[90vh] overflow-y-auto custom-scrollbar">
+      <div class="flex items-center justify-between border-b pb-3 border-slate-100">
+        <h4 class="font-extrabold text-base text-slate-900 flex items-center gap-2">
+          <i class="fa-solid fa-cart-flatbed text-indigo-600"></i> Registrar Pedido de Compra
+        </h4>
+        <button onclick="cerrarModal('modal-nuevo-pedido')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-pedido" onsubmit="guardarPedidoMaestro(event)" class="space-y-4 text-xs">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Proveedor (Tercero)</label>
+            <select id="pedido-tercero" required class="w-full p-2 rounded-xl border border-slate-200"></select>
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Registrado Por</label>
+            <select id="pedido-usuario" required class="w-full p-2 rounded-xl border border-slate-200"></select>
+          </div>
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <h5 class="font-bold text-xs text-slate-700">Ítems del Pedido:</h5>
+            <button type="button" onclick="agregarFilaPedido()" class="text-[11px] font-bold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2.5 py-1 rounded-lg">
+              <i class="fa-solid fa-plus mr-1"></i> Agregar Ítem
+            </button>
+          </div>
+          <div id="pedido-filas-contenedor" class="space-y-2"></div>
+        </div>
+
+        <div class="p-3 bg-slate-50 rounded-xl flex items-center justify-between">
+          <span class="font-bold text-slate-700">Total Pedido con IVA (19%):</span>
+          <span id="pedido-total-calc" class="text-base font-extrabold text-indigo-700">$0</span>
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-sm transition-all">
+          Confirmar Pedido (Trigger incrementa stock)
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Nuevo Producto -->
+  <div id="modal-nuevo-prod" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-2xl p-6 shadow-xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="font-extrabold text-sm text-slate-900">Crear Nuevo Producto</h4>
+        <button onclick="cerrarModal('modal-nuevo-prod')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-nuevo-prod" onsubmit="guardarNuevoProducto(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Nombre del Producto</label>
+          <input type="text" id="nprod-nombre" required class="w-full p-2.5 rounded-xl border border-slate-200">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Stock Inicial</label>
+            <input type="number" id="nprod-stock" value="0" min="0" required class="w-full p-2.5 rounded-xl border border-slate-200">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Nivel Mínimo</label>
+            <input type="number" id="nprod-minimo" value="5" min="0" required class="w-full p-2.5 rounded-xl border border-slate-200">
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Precio Compra ($)</label>
+            <input type="number" id="nprod-compra" value="0" min="0" step="0.01" required class="w-full p-2.5 rounded-xl border border-slate-200">
+          </div>
+          <div>
+            <label class="font-bold text-slate-700 block mb-1">Precio Venta ($)</label>
+            <input type="number" id="nprod-venta" value="0" min="0" step="0.01" required class="w-full p-2.5 rounded-xl border border-slate-200">
+          </div>
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-sm transition-all">
+          Guardar Producto
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Nuevo Tercero -->
+  <div id="modal-nuevo-tercero" class="hidden fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white max-w-md w-full rounded-2xl p-6 shadow-xl border border-slate-100 space-y-4">
+      <div class="flex items-center justify-between">
+        <h4 class="font-extrabold text-sm text-slate-900">Registrar Tercero</h4>
+        <button onclick="cerrarModal('modal-nuevo-tercero')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="form-nuevo-tercero" onsubmit="guardarNuevoTercero(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Nombre Completo / Razón Social</label>
+          <input type="text" id="nterc-nombre" required class="w-full p-2.5 rounded-xl border border-slate-200">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Correo Electrónico (Opcional)</label>
+          <input type="email" id="nterc-correo" class="w-full p-2.5 rounded-xl border border-slate-200">
+        </div>
+        <div>
+          <label class="font-bold text-slate-700 block mb-1">Teléfono / Contacto</label>
+          <input type="text" id="nterc-contacto" required class="w-full p-2.5 rounded-xl border border-slate-200">
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-brand-600 hover:bg-brand-700 text-white font-bold rounded-xl shadow-sm transition-all">
+          Guardar Tercero
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ================= LOGICA JAVASCRIPT ================= -->
+  <script>
+    const state = {
+      productos: [],
+      terceros: [],
+      usuarios: [],
+      pedidos: [],
+      ventas: [],
+      cartera: [],
+      token: localStorage.getItem('token') || null,
+      usuario: JSON.parse(localStorage.getItem('usuario') || 'null')
+    };
+
+    const money = v => new Intl.NumberFormat('es-CO', { style: 'currency', currency: 'COP', maximumFractionDigits: 0 }).format(Number(v || 0));
+
+    // Toast
+    function showToast(msg, tipo = 'info') {
+      const toast = document.getElementById('toast');
+      const icon = document.getElementById('toast-icon');
+      const text = document.getElementById('toast-msg');
+
+      toast.className = 'fixed bottom-5 right-5 z-50 max-w-md p-4 rounded-xl shadow-xl text-xs font-semibold transition-all transform duration-300 flex items-start gap-3 border ';
+      if (tipo === 'success') {
+        toast.className += 'bg-emerald-50 border-emerald-200 text-emerald-800';
+        icon.className = 'fa-solid fa-circle-check text-emerald-600 text-base mt-0.5';
+      } else if (tipo === 'error') {
+        toast.className += 'bg-rose-50 border-rose-200 text-rose-800';
+        icon.className = 'fa-solid fa-triangle-exclamation text-rose-600 text-base mt-0.5';
+      } else {
+        toast.className += 'bg-indigo-50 border-indigo-200 text-indigo-800';
+        icon.className = 'fa-solid fa-circle-info text-indigo-600 text-base mt-0.5';
+      }
+      text.innerText = msg;
+      toast.classList.remove('hidden');
+      setTimeout(cerrarToast, 5000);
+    }
+    function cerrarToast() { document.getElementById('toast').classList.add('hidden'); }
+
+    // Modal helpers
+    function abrirModal(id) { document.getElementById(id)?.classList.remove('hidden'); }
+    function cerrarModal(id) { document.getElementById(id)?.classList.add('hidden'); }
+
+    // Tab Switcher
+    function cambiarSeccion(seccion) {
+      document.querySelectorAll('.seccion-bloque').forEach(el => el.classList.add('hidden'));
+      document.querySelectorAll('.tab-btn').forEach(b => {
+        b.className = 'tab-btn px-3 py-1.5 text-xs font-semibold rounded-lg transition-all text-slate-600 hover:text-slate-900 hover:bg-slate-100 flex items-center gap-1.5 whitespace-nowrap';
+      });
+
+      const sec = document.getElementById(`sec-${seccion}`);
+      const btn = document.getElementById(`tab-${seccion}`);
+      if (sec) sec.classList.remove('hidden');
+      if (btn) btn.className = 'tab-btn px-3 py-1.5 text-xs font-bold rounded-lg transition-all text-brand-700 bg-brand-50 border border-brand-200 flex items-center gap-1.5 whitespace-nowrap';
+
+      if (seccion === 'dashboard') cargarDashboard();
+      if (seccion === 'productos') cargarProductos();
+      if (seccion === 'terceros') cargarTerceros();
+      if (seccion === 'pedidos') cargarPedidos();
+      if (seccion === 'ventas') cargarVentas();
+      if (seccion === 'cartera') cargarCartera();
+      if (seccion === 'reportes') cargarReportes();
+    }
+
+    // ================= 1. CARGA DE DATOS & DASHBOARD =================
+    async function cargarDashboard() {
+      try {
+        const [statsRes, criticosRes] = await Promise.all([
+          fetch('/api/stats/').then(r => r.json()).catch(() => ({})),
+          fetch('/api/reportes/inventario-critico').then(r => r.json()).catch(() => [])
+        ]);
+
+        document.getElementById('kpi-ventas-total').innerText = money(statsRes.total_ventas || 0);
+        document.getElementById('kpi-pedidos-total').innerText = money(statsRes.total_pedidos || 0);
+        document.getElementById('kpi-stock-total').innerText = (statsRes.total_stock || 0) + ' unds';
+        document.getElementById('kpi-terceros-total').innerText = statsRes.total_terceros || 0;
+
+        // Lista crítica en dashboard
+        const cont = document.getElementById('lista-alertas-criticas');
+        document.getElementById('badge-criticos-count').innerText = criticosRes.length + ' ítems';
+        if (criticosRes.length === 0) {
+          cont.innerHTML = '<p class="text-emerald-600 font-semibold text-xs"><i class="fa-solid fa-check mr-1"></i> No hay productos en nivel crítico.</p>';
+        } else {
+          cont.innerHTML = criticosRes.map(c => `
+            <div class="p-2 bg-rose-50 rounded-lg flex items-center justify-between text-xs border border-rose-100">
+              <span class="font-bold text-slate-800">${c.nombre}</span>
+              <span class="text-rose-700 font-extrabold">${c.cantidad_stock} / ${c.nivel_minimo} unds</span>
+            </div>
+          `).join('');
+        }
+      } catch (err) {
+        console.error(err);
+      }
+    }
+
+    // ================= 2. PRODUCTOS (PUNTO 3: FILTROS DINÁMICOS) =================
+    let timerBusqueda = null;
+    function debounceBuscarProductos() {
+      clearTimeout(timerBusqueda);
+      timerBusqueda = setTimeout(cargarProductos, 300);
+    }
+
+    async function cargarProductos() {
+      try {
+        const nombre = document.getElementById('filtro-nombre-prod')?.value || '';
+        const todos = document.getElementById('chk-todos-prods')?.checked ? 1 : 0;
+        const critico = document.getElementById('chk-critico-prods')?.checked ? 1 : 0;
+
+        let query = `?todos=${todos}`;
+        if (nombre.trim()) query += `&nombre=${encodeURIComponent(nombre.trim())}`;
+        if (critico) query += `&stock_bajo=1`;
+
+        const res = await fetch(`/api/productos/${query}`);
+        const prods = await res.json();
+        state.productos = prods;
+
+        const tbody = document.getElementById('tabla-productos-body');
+        if (prods.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="10" class="p-6 text-center text-slate-400">No se encontraron productos con los filtros seleccionados.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = prods.map(p => {
+          const esCritico = p.cantidad_stock <= p.nivel_minimo;
+          const foto = p.imagen_url ? `<img src="${p.imagen_url}" class="w-8 h-8 rounded-lg object-cover border border-slate-200">` : `<div class="w-8 h-8 rounded-lg bg-slate-100 flex items-center justify-center text-slate-400 text-xs"><i class="fa-solid fa-image"></i></div>`;
+          return `
+            <tr class="hover:bg-slate-50 transition-colors">
+              <td class="p-3">${foto}</td>
+              <td class="p-3 font-bold text-slate-400">#${p.id_producto}</td>
+              <td class="p-3 font-bold text-slate-900">${p.nombre}</td>
+              <td class="p-3 text-center">
+                <div class="inline-flex items-center gap-1.5 bg-slate-100 p-1 rounded-xl">
+                  <button onclick="ajustarStockRapido(${p.id_producto}, -1)" class="w-6 h-6 rounded-lg bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-600 font-bold text-xs shadow-xs" title="Bajar 1">-</button>
+                  <span class="px-2 font-extrabold ${esCritico ? 'text-rose-600' : 'text-slate-800'}">${p.cantidad_stock} unds</span>
+                  <button onclick="ajustarStockRapido(${p.id_producto}, 1)" class="w-6 h-6 rounded-lg bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-600 font-bold text-xs shadow-xs" title="Subir 1">+</button>
+                </div>
+              </td>
+              <td class="p-3 text-slate-500">${p.nivel_minimo} unds</td>
+              <td class="p-3 text-slate-600">${money(p.precioCompra)}</td>
+              <td class="p-3 font-bold text-slate-900">${money(p.precioVenta)}</td>
+              <td class="p-3 text-slate-500">${(p.tarifa_iva * 100).toFixed(0)}%</td>
+              <td class="p-3">
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${p.estado === 1 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                  ${p.estado === 1 ? 'Activo' : 'Inactivo'}
+                </span>
+              </td>
+              <td class="p-3 text-right space-x-1">
+                <button onclick="abrirModalFoto(${p.id_producto}, '${p.nombre}')" class="px-2 py-1 text-xs text-brand-600 bg-brand-50 hover:bg-brand-100 rounded-lg" title="Subir fotografía">
+                  <i class="fa-solid fa-camera"></i>
+                </button>
+                <button onclick="inactivarProducto(${p.id_producto})" class="px-2 py-1 text-xs text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg" title="Inactivar (Soft delete)">
+                  <i class="fa-solid fa-ban"></i>
+                </button>
+              </td>
+            </tr>
+          `;
+        }).join('');
+      } catch (err) {
+        showToast("Error al listar productos: " + err.message, "error");
+      }
+    }
+
+    async function ajustarStockRapido(id, delta) {
+      try {
+        const res = await fetch(`/api/productos/${id}/stock`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ajuste: delta })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(`Stock ${delta > 0 ? 'aumentado' : 'disminuido'}: ahora tiene ${data.nuevo_stock} unidades.`, "success");
+        cargarProductos();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+      }
+    }
+
+    function abrirModalFoto(id, nombre) {
+      document.getElementById('foto-id-prod').value = id;
+      document.getElementById('foto-nombre-prod').innerText = nombre;
+      document.getElementById('foto-archivo').value = '';
+      abrirModal('modal-foto');
+    }
+
+    async function ejecutarSubidaFoto(e) {
+      e.preventDefault();
+      const id = document.getElementById('foto-id-prod').value;
+      const file = document.getElementById('foto-archivo').files[0];
+      if (!file) return;
+
+      const fd = new FormData();
+      fd.append('imagen', file);
+
+      try {
+        const res = await fetch(`/api/productos/${id}/imagen`, { method: 'POST', body: fd });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(data.mensaje || "Fotografía guardada con éxito", "success");
+        cerrarModal('modal-foto');
+        cargarProductos();
+      } catch (err) {
+        showToast(err.message, "error");
+      }
+    }
+
+    function abrirModalNuevoProducto() {
+      document.getElementById('form-nuevo-prod').reset();
+      abrirModal('modal-nuevo-prod');
+    }
+
+    async function guardarNuevoProducto(e) {
+      e.preventDefault();
+      const payload = {
+        nombre: document.getElementById('nprod-nombre').value.trim(),
+        cantidad_stock: Number(document.getElementById('nprod-stock').value),
+        nivel_minimo: Number(document.getElementById('nprod-minimo').value),
+        precioCompra: Number(document.getElementById('nprod-compra').value),
+        precioVenta: Number(document.getElementById('nprod-venta').value),
+        tarifa_iva: 0.19
+      };
+      try {
+        const res = await fetch('/api/productos/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast("Producto creado con éxito (ID #" + data.id_producto + ")", "success");
+        cerrarModal('modal-nuevo-prod');
+        cargarProductos();
+      } catch (err) {
+        showToast("Error BD: " + err.message, "error");
+      }
+    }
+
+    async function inactivarProducto(id) {
+      if (!confirm(`¿Deseas inactivar el producto #${id}? El trigger de MySQL bloqueará la acción si aún tiene stock en bodega.`)) return;
+      try {
+        const res = await fetch(`/api/productos/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(data.mensaje, "success");
+        cargarProductos();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+      }
+    }
+
+    // ================= 3. TERCEROS =================
+    async function cargarTerceros() {
+      try {
+        const todos = document.getElementById('chk-todos-terceros')?.checked ? 1 : 0;
+        const res = await fetch(`/api/terceros/?todos=${todos}`);
+        const tercs = await res.json();
+        state.terceros = tercs;
+
+        const tbody = document.getElementById('tabla-terceros-body');
+        if (tercs.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="6" class="p-6 text-center text-slate-400">No hay terceros registrados.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = tercs.map(t => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-3 font-bold text-slate-400">#${t.id_tercero}</td>
+            <td class="p-3 font-bold text-slate-900">${t.nombre}</td>
+            <td class="p-3 text-slate-500">${t.correo || 'N/A'}</td>
+            <td class="p-3 text-slate-700">${t.contacto}</td>
+            <td class="p-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${t.estado === 1 ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-600'}">
+                ${t.estado === 1 ? 'Activo' : 'Inactivo'}
+              </span>
+            </td>
+            <td class="p-3 text-right">
+              ${t.estado === 1 ? `
+                <button onclick="inactivarTercero(${t.id_tercero})" class="px-2.5 py-1 text-xs text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg font-semibold">
+                  <i class="fa-solid fa-user-xmark mr-1"></i> Inactivar
+                </button>
+              ` : `
+                <button onclick="reactivarTercero(${t.id_tercero})" class="px-2.5 py-1 text-xs text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-lg font-semibold">
+                  Reactivar
+                </button>
+              `}
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        showToast("Error al cargar terceros: " + err.message, "error");
+      }
+    }
+
+    function abrirModalNuevoTercero() {
+      document.getElementById('form-nuevo-tercero').reset();
+      abrirModal('modal-nuevo-tercero');
+    }
+
+    async function guardarNuevoTercero(e) {
+      e.preventDefault();
+      const payload = {
+        nombre: document.getElementById('nterc-nombre').value.trim(),
+        correo: document.getElementById('nterc-correo').value.trim() || null,
+        contacto: document.getElementById('nterc-contacto').value.trim()
+      };
+      try {
+        const res = await fetch('/api/terceros/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast("Tercero registrado con éxito", "success");
+        cerrarModal('modal-nuevo-tercero');
+        cargarTerceros();
+      } catch (err) {
+        showToast("Error BD: " + err.message, "error");
+      }
+    }
+
+    async function inactivarTercero(id) {
+      if (!confirm(`¿Inactivar el tercero #${id}? El trigger de MySQL bloqueará la acción si tiene ventas registradas.`)) return;
+      try {
+        const res = await fetch(`/api/terceros/${id}`, { method: 'DELETE' });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(data.mensaje, "success");
+        cargarTerceros();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+      }
+    }
+
+    async function reactivarTercero(id) {
+      const terc = state.terceros.find(t => t.id_tercero === id);
+      if (!terc) return;
+      try {
+        const res = await fetch(`/api/terceros/${id}`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ ...terc, estado: 1 })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast("Tercero reactivado", "success");
+        cargarTerceros();
+      } catch (err) {
+        showToast("Error: " + err.message, "error");
+      }
+    }
+
+    // ================= 4. PEDIDOS =================
+    async function cargarPedidos() {
+      try {
+        const res = await fetch('/api/pedidos/');
+        const pedidos = await res.json();
+        state.pedidos = pedidos;
+
+        const tbody = document.getElementById('tabla-pedidos-body');
+        if (pedidos.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">No hay pedidos registrados.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = pedidos.map(p => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-3 font-bold text-slate-900">#${p.id_pedido}</td>
+            <td class="p-3 text-slate-500">${p.fecha_pedido ? p.fecha_pedido.substring(0, 16) : 'N/A'}</td>
+            <td class="p-3 font-bold text-slate-800">${p.nombre_tercero}</td>
+            <td class="p-3 text-slate-600">${p.nombre_usuario || 'Admin'}</td>
+            <td class="p-3 font-extrabold text-slate-900">${money(p.total_pedido)}</td>
+            <td class="p-3">
+              <select onchange="cambiarEstadoPedidoInteractivo(${p.id_pedido}, this.value)" ${p.estado_pedido === 'Anulado' ? 'disabled' : ''} class="p-1.5 rounded-lg border text-xs font-bold ${p.estado_pedido === 'Anulado' ? 'bg-rose-100 text-rose-800' : 'bg-slate-100 text-slate-800'}">
+                <option value="Pendiente" ${p.estado_pedido === 'Pendiente' ? 'selected' : ''}>Pendiente</option>
+                <option value="Pagado" ${p.estado_pedido === 'Pagado' ? 'selected' : ''}>Pagado</option>
+                <option value="Enviado" ${p.estado_pedido === 'Enviado' ? 'selected' : ''}>Enviado</option>
+                <option value="Por Pagar" ${p.estado_pedido === 'Por Pagar' ? 'selected' : ''}>Por Pagar</option>
+                <option value="Anulado" ${p.estado_pedido === 'Anulado' ? 'selected' : ''}>Anulado</option>
+              </select>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              <button onclick="verDetallePedido(${p.id_pedido})" class="px-2.5 py-1 text-xs font-semibold text-indigo-600 bg-indigo-50 hover:bg-indigo-100 rounded-lg">Detalle</button>
+              ${p.estado_pedido !== 'Anulado' ? `
+                <button onclick="anularPedidoDirecto(${p.id_pedido})" class="px-2.5 py-1 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg">
+                  <i class="fa-solid fa-ban mr-1"></i> Anular
+                </button>
+              ` : ''}
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        showToast("Error al cargar pedidos: " + err.message, "error");
+      }
+    }
+
+    async function cambiarEstadoPedidoInteractivo(id, nuevoEstado) {
+      try {
+        const res = await fetch(`/api/pedidos/${id}/estado`, {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ estado_pedido: nuevoEstado })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(`Pedido #${id}: ${data.mensaje}`, "success");
+        cargarPedidos();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+        cargarPedidos();
+      }
+    }
+
+    async function anularPedidoDirecto(id) {
+      if (!confirm(`¿Anular el Pedido #${id}? El trigger de MySQL descontará automáticamente del stock las unidades compradas.`)) return;
+      try {
+        const res = await fetch(`/api/pedidos/${id}/anular`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(data.mensaje, "success");
+        cargarPedidos();
+        cargarProductos();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+      }
+    }
+
+    async function verDetallePedido(id) {
+      try {
+        const res = await fetch(`/api/pedidos/${id}`);
+        const p = await res.json();
+        if (!res.ok) throw new Error(p.error);
+
+        document.getElementById('factura-titulo').innerText = `Pedido de Compra #${p.id_pedido}`;
+        document.getElementById('factura-fecha').innerText = `Fecha: ${p.fecha_pedido}`;
+        document.getElementById('factura-info-cabecera').innerHTML = `
+          <div><p class="text-slate-400">Proveedor:</p><p class="font-bold text-slate-800">${p.nombre_tercero}</p></div>
+          <div><p class="text-slate-400">Estado:</p><p class="font-bold text-indigo-700">${p.estado_pedido}</p></div>
+          <div><p class="text-slate-400">Total:</p><p class="font-extrabold text-slate-900">${money(p.total_pedido)}</p></div>
+        `;
+
+        document.getElementById('factura-items-body').innerHTML = p.detalles.map(d => `
+          <tr>
+            <td class="p-2.5 font-bold">${d.nombre_producto}</td>
+            <td class="p-2.5 text-center">${d.cantidad}</td>
+            <td class="p-2.5 text-right">${money(d.precioUnitario)}</td>
+            <td class="p-2.5 text-right">${money(d.subtotal)}</td>
+            <td class="p-2.5 text-right">${(d.porcentaje_iva * 100).toFixed(0)}%</td>
+            <td class="p-2.5 text-right font-bold text-slate-900">${money(d.total_linea)}</td>
+          </tr>
+        `).join('');
+
+        abrirModal('modal-detalle-venta');
+      } catch (err) {
+        showToast("Error: " + err.message, "error");
+      }
+    }
+
+    // Modal Crear Pedido
+    let lineasPedido = [];
+    async function abrirModalNuevoPedido() {
+      await Promise.all([cargarAuxiliares()]);
+      const selTercero = document.getElementById('pedido-tercero');
+      selTercero.innerHTML = state.terceros.filter(t => t.estado === 1).map(t => `<option value="${t.id_tercero}">${t.nombre}</option>`).join('');
+
+      const selUsuario = document.getElementById('pedido-usuario');
+      selUsuario.innerHTML = state.usuarios.map(u => `<option value="${u.id_usuario}">${u.nombre} (${u.rol || 'Usuario'})</option>`).join('');
+
+      lineasPedido = [];
+      agregarFilaPedido();
+      abrirModal('modal-nuevo-pedido');
+    }
+
+    function agregarFilaPedido() {
+      lineasPedido.push({ id_producto: state.productos[0]?.id_producto || 1, cantidad: 1, precioUnitario: state.productos[0]?.precioCompra || 50000 });
+      renderFilasPedido();
+    }
+
+    function renderFilasPedido() {
+      const cont = document.getElementById('pedido-filas-contenedor');
+      cont.innerHTML = lineasPedido.map((linea, idx) => `
+        <div class="grid grid-cols-12 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+          <div class="col-span-6">
+            <select onchange="actualizarLineaPedido(${idx}, 'id_producto', this.value)" class="w-full p-1.5 rounded-lg border text-xs">
+              ${state.productos.filter(p => p.estado === 1).map(p => `
+                <option value="${p.id_producto}" ${p.id_producto === linea.id_producto ? 'selected' : ''}>${p.nombre}</option>
+              `).join('')}
+            </select>
+          </div>
+          <div class="col-span-2">
+            <input type="number" min="1" value="${linea.cantidad}" oninput="actualizarLineaPedido(${idx}, 'cantidad', this.value)" class="w-full p-1.5 rounded-lg border text-xs font-bold text-center" placeholder="Cant">
+          </div>
+          <div class="col-span-3">
+            <input type="number" min="0" step="0.01" value="${linea.precioUnitario}" oninput="actualizarLineaPedido(${idx}, 'precioUnitario', this.value)" class="w-full p-1.5 rounded-lg border text-xs font-bold text-right" placeholder="Costo">
+          </div>
+          <div class="col-span-1 text-right">
+            ${lineasPedido.length > 1 ? `<button type="button" onclick="quitarLineaPedido(${idx})" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button>` : ''}
+          </div>
+        </div>
+      `).join('');
+      recalcularTotalPedido();
+    }
+
+    function actualizarLineaPedido(idx, campo, val) {
+      if (campo === 'id_producto') {
+        const prod = state.productos.find(p => p.id_producto === Number(val));
+        lineasPedido[idx].id_producto = Number(val);
+        if (prod) lineasPedido[idx].precioUnitario = prod.precioCompra;
+      } else {
+        lineasPedido[idx][campo] = Number(val);
+      }
+      renderFilasPedido();
+    }
+
+    function quitarLineaPedido(idx) {
+      lineasPedido.splice(idx, 1);
+      renderFilasPedido();
+    }
+
+    function recalcularTotalPedido() {
+      let total = 0;
+      lineasPedido.forEach(l => { total += (l.cantidad * l.precioUnitario) * 1.19; });
+      document.getElementById('pedido-total-calc').innerText = money(total);
+    }
+
+    async function guardarPedidoMaestro(e) {
+      e.preventDefault();
+      const payload = {
+        id_tercero: Number(document.getElementById('pedido-tercero').value),
+        id_usuario: Number(document.getElementById('pedido-usuario').value),
+        estado_pedido: "Pendiente",
+        detalles: lineasPedido.map(l => ({
+          id_producto: l.id_producto,
+          cantidad: l.cantidad,
+          precioUnitario: l.precioUnitario,
+          porcentaje_iva: 0.19
+        }))
+      };
+
+      try {
+        const res = await fetch('/api/pedidos/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(data.mensaje || "Pedido creado con éxito (Trigger incrementó stock)", "success");
+        cerrarModal('modal-nuevo-pedido');
+        cargarPedidos();
+        cargarProductos();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+      }
+    }
+
+    // ================= 5. VENTAS (PUNTO 1: ANULACION SEGURA) =================
+    async function cargarVentas() {
+      try {
+        const res = await fetch('/api/ventas/');
+        const ventas = await res.json();
+        state.ventas = ventas;
+
+        const tbody = document.getElementById('tabla-ventas-body');
+        if (ventas.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="7" class="p-6 text-center text-slate-400">No hay ventas registradas.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = ventas.map(v => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-3 font-bold text-slate-900">#${v.id_venta}</td>
+            <td class="p-3 text-slate-500">${v.fecha_venta ? v.fecha_venta.substring(0, 16) : 'N/A'}</td>
+            <td class="p-3 font-bold text-slate-800">${v.nombre_tercero}</td>
+            <td class="p-3 text-slate-600">${v.nombre_usuario || 'Admin'}</td>
+            <td class="p-3 font-extrabold text-slate-900">${money(v.total_venta)}</td>
+            <td class="p-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold ${badgeColorEstado(v.estado_venta)}">
+                ${v.estado_venta}
+              </span>
+            </td>
+            <td class="p-3 text-right space-x-1">
+              <button onclick="verDetalleVenta(${v.id_venta})" class="px-2.5 py-1 text-xs font-semibold text-emerald-600 bg-emerald-50 hover:bg-emerald-100 rounded-lg">Factura</button>
+              ${v.estado_venta !== 'Anulado' ? `
+                <button onclick="anularVentaDirecta(${v.id_venta})" class="px-2.5 py-1 text-xs font-semibold text-rose-600 bg-rose-50 hover:bg-rose-100 rounded-lg">
+                  <i class="fa-solid fa-ban mr-1"></i> Anular
+                </button>
+              ` : ''}
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        showToast("Error al cargar ventas: " + err.message, "error");
+      }
+    }
+
+    function badgeColorEstado(est) {
+      switch (est) {
+        case 'Pagado': return 'bg-emerald-100 text-emerald-800';
+        case 'Por Pagar': return 'bg-amber-100 text-amber-800';
+        case 'Anulado': return 'bg-rose-100 text-rose-800 line-through';
+        default: return 'bg-indigo-100 text-indigo-800';
+      }
+    }
+
+    async function anularVentaDirecta(id) {
+      if (!confirm(`¿Confirmas la anulación de la Venta #${id}? El disparador ventas_AFTER_UPDATE retornará automáticamente las unidades vendidas al inventario de productos.`)) return;
+      try {
+        const res = await fetch(`/api/ventas/${id}/anular`, {
+          method: 'PUT',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({})
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(data.mensaje || `Venta #${id} anulada. Mercancía retornada al inventario.`, "success");
+        cargarVentas();
+        cargarProductos();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+      }
+    }
+
+    async function verDetalleVenta(id) {
+      try {
+        const res = await fetch(`/api/ventas/${id}`);
+        const v = await res.json();
+        if (!res.ok) throw new Error(v.error);
+
+        document.getElementById('factura-titulo').innerText = `Factura de Venta #${v.id_venta}`;
+        document.getElementById('factura-fecha').innerText = `Fecha de Emisión: ${v.fecha_venta}`;
+        document.getElementById('factura-info-cabecera').innerHTML = `
+          <div><p class="text-slate-400">Cliente:</p><p class="font-bold text-slate-800">${v.nombre_tercero}</p></div>
+          <div><p class="text-slate-400">Contacto:</p><p class="font-bold text-slate-800">${v.contacto_tercero || 'N/A'}</p></div>
+          <div><p class="text-slate-400">Estado:</p><p class="font-bold text-emerald-700">${v.estado_venta}</p></div>
+          <div><p class="text-slate-400">Vendedor:</p><p class="font-bold text-slate-800">${v.nombre_usuario || 'Admin'}</p></div>
+          <div><p class="text-slate-400">Total con IVA:</p><p class="font-extrabold text-slate-900">${money(v.total_venta)}</p></div>
+        `;
+
+        document.getElementById('factura-items-body').innerHTML = v.detalles.map(d => `
+          <tr>
+            <td class="p-2.5 font-bold">${d.nombre_producto}</td>
+            <td class="p-2.5 text-center">${d.cantidad}</td>
+            <td class="p-2.5 text-right">${money(d.precioUnitario)}</td>
+            <td class="p-2.5 text-right">${money(d.subtotal)}</td>
+            <td class="p-2.5 text-right">${(d.porcentaje_iva * 100).toFixed(0)}%</td>
+            <td class="p-2.5 text-right font-bold text-slate-900">${money(d.total_linea)}</td>
+          </tr>
+        `).join('');
+
+        abrirModal('modal-detalle-venta');
+      } catch (err) {
+        showToast("Error: " + err.message, "error");
+      }
+    }
+
+    // Modal Crear Venta
+    let lineasVenta = [];
+    async function abrirModalNuevaVenta() {
+      await Promise.all([cargarAuxiliares()]);
+      const selTercero = document.getElementById('venta-tercero');
+      selTercero.innerHTML = state.terceros.filter(t => t.estado === 1).map(t => `<option value="${t.id_tercero}">${t.nombre} (${t.contacto})</option>`).join('');
+
+      const selUsuario = document.getElementById('venta-usuario');
+      selUsuario.innerHTML = state.usuarios.map(u => `<option value="${u.id_usuario}">${u.nombre} (${u.rol || 'Vendedor'})</option>`).join('');
+
+      lineasVenta = [];
+      agregarFilaVenta();
+      abrirModal('modal-nueva-venta');
+    }
+
+    function agregarFilaVenta() {
+      lineasVenta.push({ id_producto: state.productos[0]?.id_producto || 1, cantidad: 1, precioUnitario: state.productos[0]?.precioVenta || 100000 });
+      renderFilasVenta();
+    }
+
+    function renderFilasVenta() {
+      const cont = document.getElementById('venta-filas-contenedor');
+      cont.innerHTML = lineasVenta.map((linea, idx) => {
+        const prod = state.productos.find(p => p.id_producto === linea.id_producto);
+        return `
+          <div class="grid grid-cols-12 gap-2 items-center bg-slate-50 p-2.5 rounded-xl border border-slate-200">
+            <div class="col-span-6">
+              <select onchange="actualizarLineaVenta(${idx}, 'id_producto', this.value)" class="w-full p-1.5 rounded-lg border text-xs font-semibold">
+                ${state.productos.filter(p => p.estado === 1).map(p => `
+                  <option value="${p.id_producto}" ${p.id_producto === linea.id_producto ? 'selected' : ''}>${p.nombre} (Stock: ${p.cantidad_stock})</option>
+                `).join('')}
+              </select>
+            </div>
+            <div class="col-span-2">
+              <input type="number" min="1" max="${prod?.cantidad_stock || 999}" value="${linea.cantidad}" oninput="actualizarLineaVenta(${idx}, 'cantidad', this.value)" class="w-full p-1.5 rounded-lg border text-xs font-bold text-center" placeholder="Cant">
+            </div>
+            <div class="col-span-3">
+              <input type="number" min="0" step="0.01" value="${linea.precioUnitario}" oninput="actualizarLineaVenta(${idx}, 'precioUnitario', this.value)" class="w-full p-1.5 rounded-lg border text-xs font-bold text-right" placeholder="Precio">
+            </div>
+            <div class="col-span-1 text-right">
+              ${lineasVenta.length > 1 ? `<button type="button" onclick="quitarLineaVenta(${idx})" class="text-rose-500 hover:text-rose-700"><i class="fa-solid fa-trash"></i></button>` : ''}
+            </div>
+          </div>
+        `;
+      }).join('');
+      recalcularTotalVenta();
+    }
+
+    function actualizarLineaVenta(idx, campo, val) {
+      if (campo === 'id_producto') {
+        const prod = state.productos.find(p => p.id_producto === Number(val));
+        lineasVenta[idx].id_producto = Number(val);
+        if (prod) lineasVenta[idx].precioUnitario = prod.precioVenta;
+      } else {
+        lineasVenta[idx][campo] = Number(val);
+      }
+      renderFilasVenta();
+    }
+
+    function quitarLineaVenta(idx) {
+      lineasVenta.splice(idx, 1);
+      renderFilasVenta();
+    }
+
+    function recalcularTotalVenta() {
+      let total = 0;
+      lineasVenta.forEach(l => { total += (l.cantidad * l.precioUnitario) * 1.19; });
+      document.getElementById('venta-total-calc').innerText = money(total);
+    }
+
+    async function guardarVentaMaestro(e) {
+      e.preventDefault();
+      const payload = {
+        id_tercero: Number(document.getElementById('venta-tercero').value),
+        id_usuario: Number(document.getElementById('venta-usuario').value),
+        estado_venta: document.getElementById('venta-estado').value,
+        detalles: lineasVenta.map(l => ({
+          id_producto: l.id_producto,
+          cantidad: l.cantidad,
+          precioUnitario: l.precioUnitario,
+          porcentaje_iva: 0.19
+        }))
+      };
+
+      try {
+        const res = await fetch('/api/ventas/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast("Venta registrada con éxito (Triggers descontaron existencias)", "success");
+        cerrarModal('modal-nueva-venta');
+        cargarVentas();
+        cargarProductos();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+      }
+    }
+
+    // ================= 6. CARTERA & ABONOS (PUNTO 4) =================
+    async function cargarCartera() {
+      try {
+        const res = await fetch('/api/cartera/pendientes');
+        const cartera = await res.json();
+        state.cartera = cartera;
+
+        const tbody = document.getElementById('tabla-cartera-body');
+        if (cartera.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="9" class="p-6 text-center text-slate-400">No hay facturas pendientes de cobro en cartera.</td></tr>';
+          return;
+        }
+
+        tbody.innerHTML = cartera.map(c => `
+          <tr class="hover:bg-slate-50 transition-colors">
+            <td class="p-3 font-bold text-slate-900">#${c.id_venta}</td>
+            <td class="p-3 text-slate-500">${c.fecha_venta ? c.fecha_venta.substring(0, 16) : 'N/A'}</td>
+            <td class="p-3 font-bold text-slate-800">${c.nombre_cliente}</td>
+            <td class="p-3 text-slate-500">${c.contacto_cliente || 'N/A'}</td>
+            <td class="p-3 font-bold text-slate-900">${money(c.total_venta)}</td>
+            <td class="p-3 font-bold text-emerald-600">${money(c.total_abonado)}</td>
+            <td class="p-3 font-extrabold text-rose-600">${money(c.saldo_pendiente)}</td>
+            <td class="p-3">
+              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800">${c.estado_venta}</span>
+            </td>
+            <td class="p-3 text-right">
+              <button onclick="abrirModalAbono(${c.id_venta}, '${c.nombre_cliente}', ${c.saldo_pendiente})" class="px-3 py-1 bg-emerald-600 hover:bg-emerald-700 text-white rounded-lg text-xs font-bold transition-all shadow-xs">
+                <i class="fa-solid fa-hand-holding-dollar mr-1"></i> Abonar
+              </button>
+            </td>
+          </tr>
+        `).join('');
+      } catch (err) {
+        showToast("Error al cargar cartera: " + err.message, "error");
+      }
+    }
+
+    function abrirModalAbono(idVenta, cliente, saldo) {
+      document.getElementById('abono-id-venta').value = idVenta;
+      document.getElementById('abono-txt-venta').innerText = `#${idVenta}`;
+      document.getElementById('abono-txt-cliente').innerText = cliente;
+      document.getElementById('abono-txt-saldo').innerText = money(saldo);
+      document.getElementById('abono-monto').value = saldo;
+      document.getElementById('abono-monto').max = saldo;
+      abrirModal('modal-abono');
+    }
+
+    async function ejecutarAbono(e) {
+      e.preventDefault();
+      const idVenta = Number(document.getElementById('abono-id-venta').value);
+      const monto = Number(document.getElementById('abono-monto').value);
+      const metodo = document.getElementById('abono-metodo').value;
+      const obs = document.getElementById('abono-obs').value.trim();
+
+      try {
+        const res = await fetch('/api/cartera/abonos', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id_venta: idVenta,
+            monto_abono: monto,
+            metodo_pago: metodo,
+            observaciones: obs
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error_db || data.error);
+        showToast(`${data.mensaje} Estado actual: ${data.nuevo_estado_venta}`, "success");
+        cerrarModal('modal-abono');
+        cargarCartera();
+        cargarVentas();
+      } catch (err) {
+        showToast("Trigger MySQL: " + err.message, "error");
+      }
+    }
+
+    // ================= 7. ANALÍTICA & REPORTES (PUNTO 2) =================
+    async function cargarReportes() {
+      try {
+        const [topRes, criticosRes, mensualRes] = await Promise.all([
+          fetch('/api/reportes/top-productos').then(r => r.json()),
+          fetch('/api/reportes/inventario-critico').then(r => r.json()),
+          fetch('/api/reportes/ventas-mensuales').then(r => r.json())
+        ]);
+
+        // Top 5 Productos
+        const contTop = document.getElementById('contenedor-top-productos');
+        if (topRes.length === 0) {
+          contTop.innerHTML = '<p class="text-xs text-slate-400">Sin datos de ventas.</p>';
+        } else {
+          contTop.innerHTML = topRes.map((p, idx) => `
+            <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs">
+              <div class="flex items-center gap-2">
+                <span class="w-5 h-5 rounded-full bg-brand-600 text-white flex items-center justify-center text-[10px] font-extrabold">${idx + 1}</span>
+                <span class="font-bold text-slate-800">${p.nombre}</span>
+              </div>
+              <div class="text-right">
+                <p class="font-extrabold text-slate-900">${p.total_unidades_vendidas} unds</p>
+                <p class="text-[10px] text-slate-400">${money(p.ingresos_totales)}</p>
+              </div>
+            </div>
+          `).join('');
+        }
+
+        // Ventas Mensuales
+        const contMen = document.getElementById('contenedor-ventas-mensuales');
+        if (mensualRes.length === 0) {
+          contMen.innerHTML = '<p class="text-xs text-slate-400">No hay transacciones registradas este año.</p>';
+        } else {
+          contMen.innerHTML = mensualRes.map(m => `
+            <div class="flex items-center justify-between p-2.5 bg-slate-50 rounded-xl border border-slate-100 text-xs">
+              <div>
+                <p class="font-bold text-slate-800 capitalize">${m.mes_nombre} ${m.anio}</p>
+                <p class="text-[10px] text-slate-400">${m.total_transacciones} ventas registradas</p>
+              </div>
+              <p class="font-extrabold text-emerald-600 text-sm">${money(m.total_ingresos)}</p>
+            </div>
+          `).join('');
+        }
+
+        // Auditoría Inventario Crítico
+        const tbodyCrit = document.getElementById('tabla-reporte-critico-body');
+        if (criticosRes.length === 0) {
+          tbodyCrit.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-emerald-600 font-bold">¡Excelente! Ningún producto se encuentra bajo el nivel mínimo.</td></tr>';
+        } else {
+          tbodyCrit.innerHTML = criticosRes.map(c => `
+            <tr>
+              <td class="p-2 font-bold text-slate-400">#${c.id_producto}</td>
+              <td class="p-2 font-bold text-slate-900">${c.nombre}</td>
+              <td class="p-2 font-extrabold text-rose-600">${c.cantidad_stock} unds</td>
+              <td class="p-2 text-slate-600">${c.nivel_minimo} unds</td>
+              <td class="p-2 font-extrabold text-rose-700 bg-rose-50 rounded">${c.deficit_unidades} unds faltantes</td>
+              <td class="p-2 text-slate-600">${money(c.precioCompra)}</td>
+              <td class="p-2 font-bold text-slate-800">${money(c.precioVenta)}</td>
+            </tr>
+          `).join('');
+        }
+      } catch (err) {
+        showToast("Error al cargar reportes: " + err.message, "error");
+      }
+    }
+
+    // ================= 8. AUTH =================
+    async function ejecutarLogin(e) {
+      e.preventDefault();
+      const correo = document.getElementById('login-correo').value.trim();
+      const password = document.getElementById('login-pass').value.trim();
+
+      try {
+        const res = await fetch('/api/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ correo, password })
+        });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+
+        state.token = data.token;
+        state.usuario = data.usuario;
+        localStorage.setItem('token', data.token);
+        localStorage.setItem('usuario', JSON.stringify(data.usuario));
+
+        actualizarBadgeAuth();
+        cerrarModal('modal-login');
+        showToast(data.mensaje, "success");
+      } catch (err) {
+        showToast("Error al autenticar: " + err.message, "error");
+      }
+    }
+
+    function actualizarBadgeAuth() {
+      const userDisplay = document.getElementById('user-display');
+      if (state.usuario) {
+        userDisplay.innerHTML = `<span class="font-extrabold text-slate-900">${state.usuario.nombre}</span> <span class="text-[10px] bg-brand-100 text-brand-800 px-1.5 py-0.5 rounded">${state.usuario.rol}</span>`;
+      } else {
+        userDisplay.innerText = "Iniciar Sesión";
+      }
+    }
+
+    async function cargarAuxiliares() {
+      const [tercs, usrs, prods] = await Promise.all([
+        fetch('/api/terceros/').then(r => r.json()).catch(() => []),
+        fetch('/api/usuarios/').then(r => r.json()).catch(() => []),
+        fetch('/api/productos/').then(r => r.json()).catch(() => [])
+      ]);
+      state.terceros = tercs;
+      state.usuarios = usrs;
+      state.productos = prods;
+    }
+
+    // Inicialización al cargar la ventana
+    window.addEventListener('DOMContentLoaded', () => {
+      actualizarBadgeAuth();
+      cambiarSeccion('dashboard');
+      cargarAuxiliares();
+    });
+  </script>
+</body>
+</html>

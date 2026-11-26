@@ -1,0 +1,14 @@
+info:
+  name: Inactivar_Producto
+  type: http
+
+http:
+  method: DELETE
+  url: http://localhost:5001/api/productos/6
+  auth: inherit
+
+settings:
+  encodeUrl: true
+  timeout: 0
+  followRedirects: true
+  maxRedirects: 5
